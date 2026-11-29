@@ -86,6 +86,10 @@ RSpec.describe UnifiedEmbed::Registry do
       "https://open.spotify.com/album/3YA5DdB3wSz4pdfEXoMyRd?si=LQ6ft_T9QfiNA_KHbn6CkA",
       "https://open.spotify.com/episode/3fLyjTYjIdHxC0kdKMpbGj?si=5f45e5032cd5450a",
       "https://open.spotify.com/show/3sRrtlRiByFrOC49vPwP8L?si=c3c6c1180afe4094",
+      "https://open.spotify.com/intl-de/track/64csu9GsP563GpjaSvU17w?si=eaac508fe9394a93",
+      "https://open.spotify.com/intl-pt-br/album/3YA5DdB3wSz4pdfEXoMyRd",
+      "https://open.spotify.com/embed/episode/3fLyjTYjIdHxC0kdKMpbGj?utm_source=generator",
+      "https://open.spotify.com/user/spotify/playlist/37i9dQZF1E36t2Deh8frhL",
     ]
 
     valid_stackblitz_url_formats = [
@@ -128,6 +132,11 @@ RSpec.describe UnifiedEmbed::Registry do
     it "returns AsciinemaTag for an asciinema url" do
       expect(described_class.find_liquid_tag_for(link: "https://asciinema.org/a/330532"))
         .to eq(AsciinemaTag)
+    end
+
+    it "returns TrecsTag for a trecs watch url" do
+      expect(described_class.find_liquid_tag_for(link: "https://trecs.run/watch/9f66b056-dee1-460b-a2a0-fb45df6461d2"))
+        .to eq(TrecsTag)
     end
 
     it "returns BlogcastTag for a valid blogcast url", :aggregate_failures do
